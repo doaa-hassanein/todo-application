@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo App - Task Manager</title>
+    <link rel="icon" type="image/png" href="../images/favicon.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-tasks"></i> Todo App</h1>
+            <div class="header-info">
+                <span id="current-date" class="date-text"></span>
+                <div class="stats">
+                    <span id="task-counter" class="counter">0 tasks</span>
+                    <span id="completed-counter" class="counter">0 done</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="wrapper">
+            <form id="todo-form">
+                <div class="input-group">
+                    <input id="todo-input" type="text" 
+                    placeholder="What needs to be done?" autocomplete="off">
+                    <button id="add-button" type="submit">
+                        <i class="fas fa-plus"></i> Add 
+                    </button>
+                </div>
+                <div class="priority-selector">
+                    <span>Priority:</span>
+                    <div class="priority-buttons">
+                        <button type="button" class="priority-btn active" data-priority="low">Low</button>
+                        <button type="button" class="priority-btn" data-priority="medium">Medium</button>
+                        <button type="button" class="priority-btn" data-priority="high">High</button>
+                    </div>
+                </div>
+            </form>
+
+            <div class="filter-section">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="active">Active</button>
+                <button class="filter-btn" data-filter="completed">Completed</button>
+                <button class="filter-btn" data-filter="high">High Priority</button>
+            </div>
+
+            <ul id="todo-list">
+                <!-- Todo items will be added here dynamically -->
+            </ul>
+
+            <div class="footer-actions">
+                <button id="clear-completed" class="action-btn">
+                    <i class="fas fa-trash-can"></i> Clear Completed
+                </button>
+                <button id="select-all" class="action-btn">
+                    <i class="fas fa-check-double"></i> Select All
+                </button>
+                <button id="clear-all" class="action-btn danger">
+                    <i class="fas fa-broom"></i> Clear All
+                </button>
+            </div>
+
+            <div class="empty-state" id="empty-state">
+                <i class="fas fa-clipboard-list"></i>
+                <h3>No tasks yet</h3>
+                <p>Add your first task using the input above</p>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <p><i class="fas fa-lightbulb"></i> Tip: Click on a task to edit it. Press Enter to save.</p>
+        </div>
+    </div>
+</body>
+</html>
